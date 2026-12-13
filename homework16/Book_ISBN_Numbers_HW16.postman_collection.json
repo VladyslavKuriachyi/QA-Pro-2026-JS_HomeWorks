@@ -1,0 +1,178 @@
+{
+  "info": {
+    "name": "Book ISBN Numbers HW16",
+    "description": "Two SOAP requests from the public Postman Book ISBN Numbers folder. 10 post-response tests per request. HTTP SOAP 1.1.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Is Valid ISBN10 Number",
+      "description": "SOAP 1.1 ISBN10 checksum validation. Includes 10 response tests: 8 status/body and 2 header assertions. The service returns a boolean, not book metadata.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Post-response tests for ISBN10",
+              "// 10 assertions: status, SOAP response body, response headers",
+              "const responseText = pm.response.text();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body is not empty\", function () {",
+              "    pm.expect(responseText.length).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"Response has SOAP Envelope\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?Envelope\\b/);",
+              "});",
+              "",
+              "pm.test(\"Response has SOAP Body\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?Body\\b/);",
+              "});",
+              "",
+              "pm.test(\"Response has correct operation\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?IsValidISBN10Response\\b/);",
+              "});",
+              "",
+              "pm.test(\"Response has result field\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?IsValidISBN10Result\\b/);",
+              "});",
+              "",
+              "pm.test(\"Valid ISBN result is true\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?IsValidISBN10Result(?:\\s[^>]*)?>\\s*true\\s*<\\/(?:[A-Za-z_][\\w.-]*:)?IsValidISBN10Result>/i);",
+              "});",
+              "",
+              "pm.test(\"Response has no SOAP Fault\", function () {",
+              "    pm.expect(responseText).not.to.match(/<(?:[A-Za-z_][\\w.-]*:)?Fault\\b/);",
+              "});",
+              "",
+              "pm.test(\"Content-Type header is present\", function () {",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"Content-Type header is XML\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/(?:text\\/xml|application\\/soap\\+xml)/i);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN10 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>{{isbn10}}</sISBN>\n    </IsValidISBN10>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{soapUrl}}",
+          "host": [
+            "{{soapUrl}}"
+          ]
+        },
+        "description": "Example valid ISBN10 number from original Postman public SOAP collection."
+      },
+      "response": []
+    },
+    {
+      "name": "Is Valid ISBN13 Number",
+      "description": "SOAP 1.1 ISBN13 checksum validation. Includes 10 response tests: 8 status/body and 2 header assertions. The service returns a boolean, not book metadata.",
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "// Post-response tests for ISBN13",
+              "// 10 assertions: status, SOAP response body, response headers",
+              "const responseText = pm.response.text();",
+              "",
+              "pm.test(\"Status code is 200\", function () {",
+              "    pm.response.to.have.status(200);",
+              "});",
+              "",
+              "pm.test(\"Response body is not empty\", function () {",
+              "    pm.expect(responseText.length).to.be.above(0);",
+              "});",
+              "",
+              "pm.test(\"Response has SOAP Envelope\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?Envelope\\b/);",
+              "});",
+              "",
+              "pm.test(\"Response has SOAP Body\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?Body\\b/);",
+              "});",
+              "",
+              "pm.test(\"Response has correct operation\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?IsValidISBN13Response\\b/);",
+              "});",
+              "",
+              "pm.test(\"Response has result field\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?IsValidISBN13Result\\b/);",
+              "});",
+              "",
+              "pm.test(\"Valid ISBN result is true\", function () {",
+              "    pm.expect(responseText).to.match(/<(?:[A-Za-z_][\\w.-]*:)?IsValidISBN13Result(?:\\s[^>]*)?>\\s*true\\s*<\\/(?:[A-Za-z_][\\w.-]*:)?IsValidISBN13Result>/i);",
+              "});",
+              "",
+              "pm.test(\"Response has no SOAP Fault\", function () {",
+              "    pm.expect(responseText).not.to.match(/<(?:[A-Za-z_][\\w.-]*:)?Fault\\b/);",
+              "});",
+              "",
+              "pm.test(\"Content-Type header is present\", function () {",
+              "    pm.expect(pm.response.headers.has(\"Content-Type\")).to.eql(true);",
+              "});",
+              "",
+              "pm.test(\"Content-Type header is XML\", function () {",
+              "    pm.expect(pm.response.headers.get(\"Content-Type\")).to.match(/(?:text\\/xml|application\\/soap\\+xml)/i);",
+              "});"
+            ]
+          }
+        }
+      ],
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "text/xml; charset=utf-8",
+            "type": "text"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "<?xml version=\"1.0\" encoding=\"utf-8\"?>\n<soap:Envelope xmlns:soap=\"http://schemas.xmlsoap.org/soap/envelope/\">\n  <soap:Body>\n    <IsValidISBN13 xmlns=\"http://webservices.daehosting.com/ISBN\">\n      <sISBN>{{isbn13}}</sISBN>\n    </IsValidISBN13>\n  </soap:Body>\n</soap:Envelope>",
+          "options": {
+            "raw": {
+              "language": "xml"
+            }
+          }
+        },
+        "url": {
+          "raw": "{{soapUrl}}",
+          "host": [
+            "{{soapUrl}}"
+          ]
+        },
+        "description": "Example valid ISBN13 number from original Postman public SOAP collection."
+      },
+      "response": []
+    }
+  ],
+  "event": []
+}
