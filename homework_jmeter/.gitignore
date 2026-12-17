@@ -1,0 +1,4 @@
+# Large raw load-test data stays local. Commit HTML dashboards and summaries.
+*.jtl
+*.log
+.DS_Store
